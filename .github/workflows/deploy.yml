@@ -1,0 +1,72 @@
+name: Kiểm tra và Triển khai GitHub Pages
+
+# Tự động chạy khi đẩy mã nguồn (push) lên nhánh main hoặc chạy thủ công
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+# Cấp quyền tối thiểu cần thiết để triển khai lên GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Đảm bảo chỉ có 1 tiến trình triển khai chạy tại một thời điểm
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  verify-and-build:
+    name: Kiểm tra mã nguồn và đóng gói website
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tải mã nguồn từ repository
+        uses: actions/checkout@v4
+
+      - name: Kiểm tra sự tồn tại của các file website bắt buộc
+        run: |
+          for file in index.html style.css script.js; do
+            if [ ! -s "$file" ]; then
+              echo "Lỗi: Thiếu hoặc rỗng file $file"
+              exit 1
+            fi
+          done
+          echo "Tất cả file website cần thiết đều hợp lệ."
+
+      - name: Kiểm tra cú pháp JavaScript
+        run: node --check script.js
+
+      - name: Kiểm tra không sử dụng eval() trong script.js
+        run: |
+          if grep -qE '\beval\s*\(' script.js; then
+            echo "Lỗi: Phát hiện sử dụng eval() trong script.js"
+            exit 1
+          fi
+          echo "Không sử dụng eval()."
+
+      - name: Chuẩn bị thư mục đóng gói website
+        run: |
+          mkdir -p _site
+          cp index.html style.css script.js _site/
+
+      - name: Cấu hình GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Đóng gói artifact cho GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy:
+    name: Triển khai lên GitHub Pages
+    needs: verify-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Thực hiện triển khai website
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Máy Tính Cơ Bản - Basic Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <p class="app-info">
+    Ứng dụng máy tính bỏ túi - Phiên bản 1.0
+  </p>
+  <main class="app-container">
+    <section class="calculator" aria-label="Máy tính cơ bản">
+      <header class="calculator-header">
+        <span class="app-title">Máy tính cơ bản</span>
+        <span class="app-badge">CS 420</span>
+      </header>
+
+      <!-- Màn hình hiển thị biểu thức và kết quả -->
+      <div class="display" role="region" aria-label="Màn hình hiển thị">
+        <div id="expression" class="display-expression" aria-live="polite"></div>
+        <div id="result" class="display-result" aria-live="polite">0</div>
+      </div>
+
+      <!-- Bàn phím các nút bấm của máy tính -->
+      <div class="keypad">
+        <!-- Hàng 1: Xóa toàn bộ, xóa 1 ký tự, chia -->
+        <button type="button" class="btn btn-action span-2" data-action="clear" aria-label="Xóa toàn bộ">C</button>
+        <button type="button" class="btn btn-action" data-action="backspace" aria-label="Xóa ký tự cuối">⌫</button>
+        <button type="button" class="btn btn-operator" data-value="/" aria-label="Chia">÷</button>
+
+        <!-- Hàng 2: 7, 8, 9, nhân -->
+        <button type="button" class="btn btn-number" data-value="7">7</button>
+        <button type="button" class="btn btn-number" data-value="8">8</button>
+        <button type="button" class="btn btn-number" data-value="9">9</button>
+        <button type="button" class="btn btn-operator" data-value="*" aria-label="Nhân">×</button>
+
+        <!-- Hàng 3: 4, 5, 6, trừ -->
+        <button type="button" class="btn btn-number" data-value="4">4</button>
+        <button type="button" class="btn btn-number" data-value="5">5</button>
+        <button type="button" class="btn btn-number" data-value="6">6</button>
+        <button type="button" class="btn btn-operator" data-value="-" aria-label="Trừ">-</button>
+
+        <!-- Hàng 4: 1, 2, 3, cộng -->
+        <button type="button" class="btn btn-number" data-value="1">1</button>
+        <button type="button" class="btn btn-number" data-value="2">2</button>
+        <button type="button" class="btn btn-number" data-value="3">3</button>
+        <button type="button" class="btn btn-operator" data-value="+" aria-label="Cộng">+</button>
+
+        <!-- Hàng 5: 0, dấu chấm thập phân, bằng -->
+        <button type="button" class="btn btn-number span-2" data-value="0">0</button>
+        <button type="button" class="btn btn-number" data-value="." aria-label="Dấu thập phân">.</button>
+        <button type="button" class="btn btn-equals" data-action="equals" aria-label="Bằng">=</button>
+      </div>
+
+      <p class="keyboard-hint">
+        Hỗ trợ bàn phím: <code>0-9</code>, <code>+ - * /</code>, <code>.</code>, <code>Enter</code> (=),
+        <code>Backspace</code> (⌫), <code>Esc</code> (C)
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

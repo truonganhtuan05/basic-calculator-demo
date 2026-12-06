@@ -1,0 +1,15 @@
+# File hệ thống (Windows / macOS)
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Thư mục và file tạm của trình soạn thảo (VS Code, JetBrains)
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# File log và file tạm
+*.log
+*.tmp
+_site/
